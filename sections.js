@@ -1,13 +1,36 @@
 
+/* ============================================================================
+ * MASTER VARIABLES (Single Source of Truth)
+ * Edit values here once — they automatically update across all sections below.
+ * ============================================================================ */
+const P_NAME      = window.PROJECT_NAME || "Birla Trimaya Phase 4";
+const P_CITY      = window.CITY_DISPLAY || "Bangalore";
+const P_DEVELOPER = "Birla Estates";
+const P_LOCATION  = `Shettigere, Airport Road, ${P_CITY}`;
+const P_PRICE     = "₹ 1.88 Cr*";
+const P_CONFIG    = "3 & 4 BHK Apartments";
+const P_LAND_AREA = "52-acre";
+const P_GREENS    = "32+ acres";
+const P_STATUS    = "NEW LAUNCH";
+const P_RERA      = "PRM/KA/RERA/1250/303/PR/300823/006200";
+
+const UNIT_1_TYPE  = "3 BHK Apartments";
+const UNIT_1_SIZE  = "1,600 Sq.Ft.";
+const UNIT_1_PRICE = P_PRICE;
+
+const UNIT_2_TYPE  = "4 BHK Apartments";
+const UNIT_2_SIZE  = "2,551 Sq.Ft.";
+const UNIT_2_PRICE = "On Request";
+
 /* ----------------------------------------------------------------------------
  * 0. METADATA & SEO
  * ---------------------------------------------------------------------------- */
 window.META_DATA = {
-  title: "Birla Trimaya Phase 4 | 3 & 4 BHK Apartments Bangalore",
+  title: `${P_NAME} | ${P_CONFIG} ${P_CITY}`,
   description:
-    "Birla Trimaya Phase 4 in Shettigere, Airport Road, Bangalore offers premium 3 & 4 BHK apartments across a 52-acre integrated township. Starting from ₹1.88 Cr*.",
+    `${P_NAME} in ${P_LOCATION} offers premium ${P_CONFIG.toLowerCase()} across a ${P_LAND_AREA} integrated township. Starting from ${P_PRICE}.`,
   keywords:
-    "Birla Trimaya Phase 4, Birla Estates Bangalore, 3 BHK Apartments Shettigere, 4 BHK Apartments Airport Road Bangalore, Luxury Apartments North Bangalore",
+    `${P_NAME}, ${P_DEVELOPER} ${P_CITY}, 3 BHK Apartments Shettigere, 4 BHK Apartments Airport Road ${P_CITY}, Luxury Apartments North ${P_CITY}`,
   shareImage: "images/hero/banner1.webp",
   ogType: "website",
   favicon: "/images/favicon/favicon.png",
@@ -18,22 +41,22 @@ window.META_DATA = {
  * 1. HERO SECTION
  * ---------------------------------------------------------------------------- */
 window.HERO_DATA = {
-  developerBadge: "BY BIRLA ESTATES",
-  projectName: "Birla Trimaya Phase 4",
-  location: "Shettigere, Airport Road, Bangalore",
+  developerBadge: `BY ${P_DEVELOPER.toUpperCase()}`,
+  projectName: P_NAME,
+  location: P_LOCATION,
 
   banners: [
-    { src: "images/hero/banner1.webp", alt: "Birla Trimaya Phase 4 Elevation" },
-    { src: "images/hero/banner2.webp", alt: "Birla Trimaya Phase 4 Landscape" }
+    { src: "images/hero/banner1.webp", alt: `${P_NAME} Elevation` },
+    { src: "images/hero/banner2.webp", alt: `${P_NAME} Landscape` }
   ],
 
   statusLabel: "STATUS:",
-  statusValue: "NEW LAUNCH",
+  statusValue: P_STATUS,
   priceLabel: "PRICE STARTS AT",
-  priceValue: "₹ 1.88 Cr*",
+  priceValue: P_PRICE,
   priceSuffix: "Onwards",
   configLabel: "CONFIGURATION:",
-  configValue: "3 & 4 BHK Apartments",
+  configValue: P_CONFIG,
 
   primaryBtnText: "Schedule Site Visit",
   secondaryBtnText: "Download Brochure",
@@ -43,16 +66,16 @@ window.HERO_DATA = {
 
   matrixHighlights: [
     {
-      title: "52 Acres Land Parcel",
-      desc: "Integrated master-planned township in North Bangalore."
+      title: `${P_LAND_AREA.replace("-a", " A")}s Land Parcel`,
+      desc: `Integrated master-planned township in North ${P_CITY}.`
     },
     {
-      title: "32+ Acres Open Greens & Lake",
+      title: `${P_GREENS.replace("a", "A")} Open Greens & Lake`,
       desc: "Expansive landscaped greenery with a curated central lake."
     },
     {
-      title: "1,600–2,551 Sq.Ft. Super Built-up Area",
-      desc: "Spacious 3 & 4 BHK apartments with large balconies."
+      title: `${UNIT_1_SIZE.replace(" Sq.Ft.", "")}–${UNIT_2_SIZE} Super Built-up Area`,
+      desc: `Spacious ${P_CONFIG.toLowerCase()} with large balconies.`
     },
     {
       title: "Shettigere, Airport Road",
@@ -68,18 +91,18 @@ window.OVERVIEW_DATA = {
   eyebrow: "WELLNESS ARCHITECTURE",
   heading: "OVERVIEW",
   image: "images/about/about.webp",
-  imageAlt: "About Birla Trimaya Phase 4",
+  imageAlt: `About ${P_NAME}`,
 
   paragraphs: [
-    "Premium new launch by Birla Estates in Devanahalli, just minutes from Kempegowda International Airport, North Bangalore. Set within a massive 52-acre integrated township, this project offers premium 3 and 4 BHK apartments along with select duplex-style homes, crafted for buyers seeking luxury, connectivity, and long-term value.",
-    "With over 32 acres of open green spaces and a beautifully curated central lake, Birla Trimaya Phase 4 delivers a rare low-density lifestyle in a fast-appreciating airport corridor. Spacious layouts, large balconies, excellent ventilation, and premium specifications ensure every home is designed for comfort and modern living.",
+    `Premium new launch by ${P_DEVELOPER} in Devanahalli, just minutes from Kempegowda International Airport, North ${P_CITY}. Set within a massive ${P_LAND_AREA} integrated township, this project offers premium 3 and 4 BHK apartments along with select duplex-style homes, crafted for buyers seeking luxury, connectivity, and long-term value.`,
+    `With over ${P_GREENS.replace("+", "")} of open green spaces and a beautifully curated central lake, ${P_NAME} delivers a rare low-density lifestyle in a fast-appreciating airport corridor. Spacious layouts, large balconies, excellent ventilation, and premium specifications ensure every home is designed for comfort and modern living.`,
     "Residents enjoy world-class amenities including a grand clubhouse, swimming pool, gymnasium, sports courts, kids’ play areas, jogging tracks, and landscaped leisure zones—creating a complete lifestyle within the township."
   ],
 
   features: [
     { title: "Grand Clubhouse", desc: "Swimming pool, gym, sports courts & leisure zones." },
     { title: "Low-Density Living", desc: "Excellent ventilation, natural light & serene views." },
-    { title: "Select Duplex Homes", desc: "Crafted by Birla Estates for luxury & long-term value." }
+    { title: "Select Duplex Homes", desc: `Crafted by ${P_DEVELOPER} for luxury & long-term value.` }
   ]
 };
 
@@ -89,25 +112,25 @@ window.OVERVIEW_DATA = {
 window.HIGHLIGHTS_DATA = {
   eyebrow: "PROJECT HIGHLIGHTS",
   headingPrefix: "What Makes",
-  headingHighlight: "Birla Trimaya Phase 4",
+  headingHighlight: P_NAME,
   headingSuffix: "Stand Apart",
 
   leftColumn: [
     {
-      title: "52-Acre Integrated Township",
-      desc: "Set within a massive 52-acre integrated township crafted for buyers seeking luxury, connectivity, and long-term value.",
+      title: `${P_LAND_AREA.charAt(0).toUpperCase() + P_LAND_AREA.slice(1).replace("a", "A")} Integrated Township`,
+      desc: `Set within a massive ${P_LAND_AREA} integrated township crafted for buyers seeking luxury, connectivity, and long-term value.`,
       icon: "fa-solid fa-tree",
       accent: "gold"
     },
     {
-      title: "32+ Acres Greens & Central Lake",
-      desc: "Over 32 acres of open green spaces and a beautifully curated central lake delivering a rare low-density lifestyle.",
+      title: `${P_GREENS.replace("a", "A")} Greens & Central Lake`,
+      desc: `Over ${P_GREENS.replace("+", "")} of open green spaces and a beautifully curated central lake delivering a rare low-density lifestyle.`,
       icon: "fa-solid fa-water",
       accent: "white"
     },
     {
-      title: "Premium 3 & 4 BHK Apartments",
-      desc: "Premium 3 and 4 BHK apartments along with select duplex-style homes designed for modern luxury living.",
+      title: `Premium ${P_CONFIG}`,
+      desc: `Premium ${P_CONFIG.toLowerCase()} along with select duplex-style homes designed for modern luxury living.`,
       icon: "fa-solid fa-house-chimney",
       accent: "gold"
     }
@@ -115,14 +138,14 @@ window.HIGHLIGHTS_DATA = {
 
   rightColumn: [
     {
-      title: "1,600 – 2,551 Sq.Ft. Layouts",
-      desc: "Super built-up area of 1600 - 2551 Sq.Ft. with spacious layouts, large balconies, and excellent ventilation.",
+      title: `${UNIT_1_SIZE.replace(" Sq.Ft.", "")} – ${UNIT_2_SIZE} Layouts`,
+      desc: `Super built-up area of ${UNIT_1_SIZE.replace(" Sq.Ft.", "")} - ${UNIT_2_SIZE} with spacious layouts, large balconies, and excellent ventilation.`,
       icon: "fa-solid fa-vector-square",
       accent: "gold"
     },
     {
-      title: "Crafted by Birla Estates",
-      desc: "Developed by Birla Estates, carrying forward the rich legacy of trust, architectural excellence, and quality.",
+      title: `Crafted by ${P_DEVELOPER}`,
+      desc: `Developed by ${P_DEVELOPER}, carrying forward the rich legacy of trust, architectural excellence, and quality.`,
       icon: "fa-solid fa-handshake",
       accent: "white"
     },
@@ -143,11 +166,11 @@ window.GALLERY_DATA = {
   heading: "Visual Experience & Gallery",
 
   items: [
-    { src: "images/gallery/g1.webp", title: "Birla Trimaya Phase 4 — Master Aerial View" },
-    { src: "images/gallery/g2.webp", title: "Birla Trimaya Phase 4 — Grand Clubhouse & Promenade" },
-    { src: "images/gallery/g3.webp", title: "Birla Trimaya Phase 4 — Grand Double Height Entrance Lobby" },
-    { src: "images/gallery/g4.webp", title: "Birla Trimaya Phase 4 — Living and Dining Area" },
-    { src: "images/gallery/g5.webp", title: "Birla Trimaya Phase 4 — Master Bedroom Suite" }
+    { src: "images/gallery/g1.webp", title: `${P_NAME} — Master Aerial View` },
+    { src: "images/gallery/g2.webp", title: `${P_NAME} — Grand Clubhouse & Promenade` },
+    { src: "images/gallery/g3.webp", title: `${P_NAME} — Grand Double Height Entrance Lobby` },
+    { src: "images/gallery/g4.webp", title: `${P_NAME} — Living and Dining Area` },
+    { src: "images/gallery/g5.webp", title: `${P_NAME} — Master Bedroom Suite` }
   ]
 };
 
@@ -162,31 +185,31 @@ window.PRICING_DATA = {
     {
       badge: "3 BHK • APARTMENTS",
       planTag: "3 BHK PLAN",
-      title: "3 BHK Apartments",
+      title: UNIT_1_TYPE,
       image: "images/masterplan/3bhk.webp",
-      imageAlt: "Birla Trimaya Phase 4 3 BHK Floor Plan",
+      imageAlt: `${P_NAME} 3 BHK Floor Plan`,
       highlights: [
         "Expansive living-dining areas & master suite",
-        "Located at Shettigere, Airport Road, Bangalore"
+        `Located at ${P_LOCATION}`
       ],
-      price: "₹ 1.88 Cr*",
+      price: UNIT_1_PRICE,
       areaLabel: "Approximate Size:",
-      areaValue: "1,600 Sq.Ft.",
+      areaValue: UNIT_1_SIZE,
       btnText: "Price Breakup"
     },
     {
       badge: "4 BHK • APARTMENTS",
       planTag: "4 BHK PLAN",
-      title: "4 BHK Apartments",
+      title: UNIT_2_TYPE,
       image: "images/masterplan/4.5bhk.webp",
-      imageAlt: "Birla Trimaya Phase 4 4 BHK Floor Plan",
+      imageAlt: `${P_NAME} 4 BHK Floor Plan`,
       highlights: [
         "Premium specifications, servant room & panoramic balconies",
-        "Located at Shettigere, Airport Road, Bangalore"
+        `Located at ${P_LOCATION}`
       ],
-      price: "On Request",
+      price: UNIT_2_PRICE,
       areaLabel: "Approximate Size:",
-      areaValue: "2,551 Sq.Ft.",
+      areaValue: UNIT_2_SIZE,
       btnText: "Price Breakup"
     }
   ]
@@ -238,7 +261,7 @@ window.AMENITIES_DATA = {
     },
     {
       title: "Central Lake & Greens",
-      desc: "32+ acres of open greenery & curated central lake",
+      desc: `${P_GREENS} of open greenery & curated central lake`,
       icon: "fa-solid fa-water"
     }
   ]
@@ -252,7 +275,7 @@ window.LOCATION_DATA = {
   heading: "A Location That Keeps You Connected",
 
   addressTag: "Prime Location • Airport Corridor",
-  address: "Birla Trimaya, Shettigere, Devanahalli, Bangalore",
+  address: `Birla Trimaya, Shettigere, Devanahalli, ${P_CITY}`,
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3884.603925330812!2d77.6629831967896!3d13.1873547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1d1ad12b56e9%3A0x7ff62e2150706ba!2sBirla%20Trimaya%20Devanahalli!5e0!3m2!1sen!2sin!4v1793267830777!5m2!1sen!2sin",
   openMapsBtnText: "Open Maps",
 
@@ -278,23 +301,23 @@ window.MASTERPLAN_DATA = {
 
   masterPlan: {
     image: "images/masterplan/masterplan.webp",
-    alt: "Birla Trimaya Phase 4 Master Plan",
+    alt: `${P_NAME} Master Plan`,
     btnText: "Click to Unlock High-Res Master Plan"
   },
 
   floorPlans: [
     {
-      title: "3 BHK Apartments",
-      area: "Size: 1,600 Sq.Ft.",
+      title: UNIT_1_TYPE,
+      area: `Size: ${UNIT_1_SIZE}`,
       image: "images/masterplan/3bhk.webp",
-      alt: "Birla Trimaya Phase 4 3 BHK Floor Plan",
+      alt: `${P_NAME} 3 BHK Floor Plan`,
       btnText: "Unlock Floor Plan"
     },
     {
-      title: "4 BHK Apartments",
-      area: "Size: 2,551 Sq.Ft.",
+      title: UNIT_2_TYPE,
+      area: `Size: ${UNIT_2_SIZE}`,
       image: "images/masterplan/4.5bhk.webp",
-      alt: "Birla Trimaya Phase 4 4 BHK Floor Plan",
+      alt: `${P_NAME} 4 BHK Floor Plan`,
       btnText: "Unlock Floor Plan"
     }
   ]
@@ -305,11 +328,11 @@ window.MASTERPLAN_DATA = {
  * ---------------------------------------------------------------------------- */
 window.DEVELOPER_DATA = {
   eyebrow: "DEVELOPER PROFILE",
-  heading: "Crafted by the Trusted Birla Estates",
-  developerName: "Birla Estates",
+  heading: `Crafted by the Trusted ${P_DEVELOPER}`,
+  developerName: P_DEVELOPER,
 
   paragraphs: [
-    "Birla Estates is the real estate arm of the prestigious MP Birla Group, known for delivering landmark residential and mixed-use projects across India's major cities. The developer focuses on quality construction, thoughtful master planning, and contemporary design that enhances lifestyle comfort and long-term value. With a strong emphasis on sustainability, innovation, and transparent practices, Birla Estates is recognised for creating homes that blend modern amenities with functional living spaces."
+    `${P_DEVELOPER} is the real estate arm of the prestigious MP Birla Group, known for delivering landmark residential and mixed-use projects across India's major cities. The developer focuses on quality construction, thoughtful master planning, and contemporary design that enhances lifestyle comfort and long-term value. With a strong emphasis on sustainability, innovation, and transparent practices, ${P_DEVELOPER} is recognised for creating homes that blend modern amenities with functional living spaces.`
   ],
 
   ctaText: "KNOW MORE",
@@ -323,12 +346,12 @@ window.DEVELOPER_DATA = {
  * 10. FOOTER SECTION
  * ---------------------------------------------------------------------------- */
 window.FOOTER_DATA = {
-  title: "BIRLA TRIMAYA PHASE 4",
-  subtitle: "Premium 3 & 4 BHK Apartments Starting ₹1.88 Cr* | Shettigere, Airport Road, Bangalore | New Launch",
-  description: "Birla Trimaya Phase 4 by Birla Estates offers premium 3 & 4 BHK apartments across a 52-acre integrated township with 32+ acres of open greens and a central lake on Airport Road, Bangalore.",
+  title: P_NAME.toUpperCase(),
+  subtitle: `Premium ${P_CONFIG} Starting ${P_PRICE} | ${P_LOCATION} | ${P_STATUS.charAt(0) + P_STATUS.slice(1).toLowerCase()}`,
+  description: `${P_NAME} by ${P_DEVELOPER} offers premium ${P_CONFIG.toLowerCase()} across a ${P_LAND_AREA} integrated township with ${P_GREENS} of open greens and a central lake on Airport Road, ${P_CITY}.`,
   reraLabel: "RERA No :",
-  reraNumber: "PRM/KA/RERA/1250/303/PR/300823/006200",
-  copyright: "© 2026 Birla Trimaya Phase 4. All rights reserved.",
+  reraNumber: P_RERA,
+  copyright: `© 2026 ${P_NAME}. All rights reserved.`,
   disclaimer: "This is not the official website of the developer. The information depicted herein, including master plans, floor plans, furniture layout, fittings, illustrations, specifications, designs, dimensions, rendered views, colours, amenities and facilities etc., are subject to change without notification as may be required by the relevant authorities or the Developer's architect. This advertisement is an invitation to offer and shall not be construed as an offer or contract. * Prices subject to change without notice. All taxes extra as applicable."
 };
 
