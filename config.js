@@ -2,13 +2,13 @@
 // 1. MASTER THEME COLORS (1 place se poore project ke colors change karein)
 // ===============================================================
 window.THEME_COLORS = {
-  primary: "#000000",      // ⚫ Primary / Button Color (Black)
-  accent: "#DFBA73",       // ✨ Luxury Gold Accent Color
-  hover: "#333333",        // 🔘 Button Hover Color
-  btnText: "#ffffff",      // ⚪ Button Text Color
-  mainHeading: "#111111",  // ⚫ Main Section Headings Color
-  subHeading: "#666666",   // 🔘 Subheadings & Location Color
-  text: "#444444"          // 📝 Body Content & Paragraph Text Color
+  primary: "#000000",    
+  accent: "#DFBA73",       
+  hover: "#333333",       
+  btnText: "#ffffff",     
+  mainHeading: "#111111",  
+  subHeading: "#666666",   
+  text: "#444444"         
 };
 
 // ===============================================================
