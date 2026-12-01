@@ -11,7 +11,7 @@
     <!-- Google Tag Manager & DataLayer Init -->
     <script id="gtag-init">
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'city': window.CITY_DISPLAY || 'Bangalore' });
+      window.dataLayer.push({ 'city': window.CITY_DISPLAY || '' });
       function gtag() {
         dataLayer.push(arguments);
       }
@@ -34,29 +34,11 @@
     })(window,document,'script','dataLayer',window.GTM_ID || 'GTM-575H8R87');</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Marketing & Attribution Tracking Cookie Setup -->
+    <!-- Marketing & Attribution Tracking + Unified Meta & Sections -->
     <script src="formMeta.js?v=2.0"></script>
-    <script src="metaData.js?v=1.0"></script>
+    <script src="sections.js?v=1.0"></script>
 
-    <!-- SEO Meta & Titles -->
-    <title>Birla Trimaya Phase 4 | 3 &amp; 4 BHK Apartments Bangalore</title>
-    <meta
-      name="description"
-      content="Birla Trimaya Phase 4 in Shettigere, Airport Road, Bangalore offers premium 3 &amp; 4 BHK apartments across a 52-acre integrated township. Starting from ₹1.88 Cr*."
-    />
-    <link rel="canonical" href="https://birlatrimayaphase4.co.in/" />
-
-    <link rel="icon" type="image/png" href="/images/favicon/favicon.png" />
-    <link rel="shortcut icon" href="/images/favicon/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/favicon/favicon.png" />
-
-    <!-- OpenGraph & Social Media -->
-    <meta property="og:title" content="Birla Trimaya Phase 4 | 3 &amp; 4 BHK Apartments Bangalore" />
-    <meta property="og:description" content="Birla Trimaya Phase 4 in Shettigere, Airport Road, Bangalore offers premium 3 &amp; 4 BHK apartments across a 52-acre integrated township. Starting from ₹1.88 Cr*." />
-    <meta property="og:image" content="https://birlatrimayaphase4.co.in/images/hero/banner1.webp" />
-    <meta property="og:url" content="https://birlatrimayaphase4.co.in/" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <title></title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -348,13 +330,13 @@
               <div class="mb-3">
                 <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#DFBA73] bg-[#DFBA73]/15 px-3.5 py-1.5 rounded-full border border-[#DFBA73]/30 shadow-xs whitespace-nowrap">
                   <span class="w-2 h-2 rounded-full bg-[#DFBA73] animate-pulse"></span>
-                  <span>STATUS: <strong class="text-white font-extrabold tracking-normal"></strong></span>
+                  <span><span class="hero-status-label"></span> <strong class="text-white font-extrabold tracking-normal"></strong></span>
                 </span>
               </div>
 
               <!-- Price Starts At -->
               <div class="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-                <span class="text-xs sm:text-[13px] uppercase tracking-wider text-neutral-300 font-medium">PRICE STARTS AT</span>
+                <span class="hero-price-label text-xs sm:text-[13px] uppercase tracking-wider text-neutral-300 font-medium"></span>
                 <div class="inline-flex items-baseline gap-1.5 leading-none">
                   <strong class="text-[28px] xs:text-[34px] sm:text-[38px] font-black tracking-tight leading-none text-white price-bling-anim"></strong>
                   <span class="text-xs sm:text-[13.5px] uppercase tracking-wider text-neutral-300 font-semibold"></span>
@@ -363,7 +345,7 @@
 
               <!-- Typology -->
               <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs sm:text-[13.5px] text-neutral-300 font-medium">
-                <span class="text-[#DFBA73] font-bold uppercase text-[11px] sm:text-xs tracking-wider">CONFIGURATION:</span>
+                <span class="hero-config-label text-[#DFBA73] font-bold uppercase text-[11px] sm:text-xs tracking-wider"></span>
                 <span class="text-white font-semibold"></span>
               </div>
             </div>
@@ -396,14 +378,14 @@
             <!-- VIP Direct Hotline -->
             <div class="mt-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2.5 gap-y-1 w-full text-[11.5px] sm:text-xs text-neutral-300 px-1">
               <a
-                href="tel:+919718344024"
+                href="#"
                 class="call-link inline-flex items-center gap-1.5 sm:gap-2 hover:text-white transition-colors"
               >
                 <span class="w-2 h-2 rounded-full bg-white animate-ping shrink-0"></span>
                 <i class="fa-solid fa-headset text-[#DFBA73] shrink-0"></i>
-                <span>Call Us For More Info: <strong class="text-white font-bold whitespace-nowrap"></strong></span>
+                <span><span class="hero-hotline-label"></span> <strong class="text-white font-bold whitespace-nowrap"></strong></span>
               </a>
-              <span class="text-neutral-400 font-medium text-[11px] sm:text-xs whitespace-nowrap pl-[30px] sm:pl-0">Submit EOI for Priority Allotment</span>
+              <span class="hero-hotline-note text-neutral-400 font-medium text-[11px] sm:text-xs whitespace-nowrap pl-[30px] sm:pl-0"></span>
             </div>
 
             <!-- Key Highlights Matrix (Dynamically populated via hero.js) -->
@@ -659,7 +641,7 @@
                 rel="noopener noreferrer"
                 class="px-4 py-2 rounded-xl bg-black hover:bg-neutral-900 text-white text-xs font-black transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-1.5 shrink-0 active:scale-95"
               >
-                <span>Open Maps</span>
+                <span></span>
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                   <polyline points="15 3 21 3 21 9" />
@@ -897,7 +879,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
                   </svg>
-                  <span style="font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">SUBMIT DETAILS</span>
+                  <span class="dev-form-submit-text" style="font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;"></span>
                 </button>
               </form>
             </div>
@@ -986,9 +968,7 @@
         </button>
 
         <!-- Heading -->
-        <h2 style="color: #222222; font-family: var(--font-poppins), 'Poppins', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 24px; letter-spacing: 0.02em; text-transform: uppercase; text-align: center;">
-          ENQUIRE NOW
-        </h2>
+        <h2 class="modal-heading" style="color: #222222; font-family: var(--font-poppins), 'Poppins', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 24px; letter-spacing: 0.02em; text-transform: uppercase; text-align: center;"></h2>
 
         <!-- Form -->
         <form
@@ -1080,12 +1060,11 @@
           <div style="display: flex; justify-content: center;">
             <button
               type="submit"
+              class="modal-submit-btn"
               style="background: #000000; color: #ffffff; border: 2px solid #000000; padding: 14px 48px; font-family: var(--font-poppins), 'Poppins', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; cursor: pointer; border-radius: 8px; transition: all 0.3s ease; width: 100%;"
               onmouseenter="this.style.background='#333333'; this.style.color='#ffffff'; this.style.borderColor='#333333';"
               onmouseleave="this.style.background='#000000'; this.style.color='#ffffff'; this.style.borderColor='#000000';"
-            >
-              SUBMIT
-            </button>
+            ></button>
           </div>
         </form>
 
@@ -1148,9 +1127,7 @@
       onclick="openLeadModal('ENQUIRE NOW')"
       class="hidden lg:flex btn-floating-tab"
       style="writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 2px;"
-    >
-      ENQUIRE NOW
-    </button>
+    ></button>
 
     <!-- ══════════════════════════════════════════════════════════════════
          15. MOBILE STICKY BOTTOM BAR
@@ -1203,18 +1180,6 @@
         <span class="text-[11px] sm:text-[12px] font-bold text-white mt-1 leading-none">Call Us</span>
       </a>
     </div>
-
-    <!-- Dynamic Modular Sections -->
-    <script src="js/sections/hero.js?v=1.0"></script>
-    <script src="js/sections/overview.js?v=1.0"></script>
-    <script src="js/sections/highlights.js?v=1.0"></script>
-    <script src="js/sections/gallery.js?v=1.0"></script>
-    <script src="js/sections/pricing.js?v=1.0"></script>
-    <script src="js/sections/amenities.js?v=1.0"></script>
-    <script src="js/sections/location.js?v=1.0"></script>
-    <script src="js/sections/masterplan.js?v=1.0"></script>
-    <script src="js/sections/developer.js?v=1.0"></script>
-    <script src="js/sections/footer.js?v=1.0"></script>
 
     <!-- Scripts -->
     <script src="form-integration.js?v=14.0"></script>
