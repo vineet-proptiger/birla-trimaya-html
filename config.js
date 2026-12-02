@@ -58,7 +58,6 @@ window.BASE_URL = window.DOMAIN_NAME.replace(/\/+$/, "");
 window.LOGO_IMAGE = "images/logo/logo.png";
 
 window.IMAGES = {
-  logo: window.LOGO_IMAGE,
   banner1: "images/hero/banner1.webp",
   banner2: "images/hero/banner2.webp",
   about: "images/about/about.webp",
@@ -92,7 +91,6 @@ window.GTM_ID = "GTM-575H8R87";
 window.GLOBAL_BUTTONS = {
   navCta: "Book Site Visit",
   mobileCall: "Call Us",
-  mobileEnquire: "ENQUIRE",
   mobileWhatsApp: "WhatsApp"
 };
 
@@ -137,7 +135,7 @@ window.getDomainBrand = function (domainInput) {
 
   var parts = str.split(".");
   if (parts.length >= 2) {
-    return parts[0];
+    return parts.slice(0, -1).join(".");
   }
   return str ? str : defaultFallback;
 };
@@ -440,6 +438,8 @@ window.applyProjectConfig = function () {
     UNIT_2_TAG: ((window.UNIT_2_TYPE || "").split(" ").slice(0, 2).join(" ") + " PLAN").toUpperCase(),
     UNIT_2_BADGE: ((window.UNIT_2_TYPE || "").split(" ").slice(0, 2).join(" ") + " • APARTMENTS").toUpperCase(),
     CALL_DISPLAY: window.CALL_DISPLAY || "",
+    BASE_URL: window.BASE_URL || "",
+    BANNER_1: (window.IMAGES && window.IMAGES.banner1) ? window.IMAGES.banner1.replace(/^\/+/, "") : "images/hero/banner1.webp",
     FOOTER_SUBTITLE: "Premium " + pCfg + " Starting " + pPrice + " | " + pLoc + " | " + (pStatus ? pStatus.charAt(0) + pStatus.slice(1).toLowerCase() : ""),
     FOOTER_COPYRIGHT: "© 2026 " + pName + ". All rights reserved."
   };
@@ -509,43 +509,28 @@ window.applyProjectConfig = function () {
     }
   }
 
-  // 7. Sync SEO Title, Meta Tags, OG/Twitter & Canonical from Config Variables
-  var isPrivacy = window.location.pathname.indexOf("privacy") !== -1;
-  var metaTitle = isPrivacy
-    ? "Privacy Policy | " + pName + (pCity ? ", " + pCity : "")
-    : pName + " | " + pCfg + (pCity ? " " + pCity : "");
-  var metaDesc = isPrivacy
-    ? "Privacy Policy for " + pName + (pCity ? ", " + pCity : "") + "."
-    : pName + " in " + pLoc + " offers premium " + pCfg.toLowerCase() + " across a " + (window.PROJECT_LAND_AREA || "") + " integrated township. Starting from " + pPrice + ".";
-  var metaKeywords = pName + ", " + devName + " " + pCity + ", 3 BHK Apartments Shettigere, 4 BHK Apartments Airport Road " + pCity + ", Luxury Apartments North " + pCity;
-
-  if (pName) document.title = metaTitle;
-
-  function setMetaContent(attr, val, content) {
-    if (!content) return;
-    var el = document.querySelector("meta[" + attr + "='" + val + "']");
-    if (el) el.setAttribute("content", content);
+  // 7. Replace {{VARIABLE}} placeholders inside <title>, <meta>, and <link rel="canonical">
+  function resolveTemplate(str) {
+    return str.replace(/\{\{(\w+)\}\}/g, function (match, key) {
+      return Object.prototype.hasOwnProperty.call(configMap, key) ? configMap[key] : match;
+    });
   }
 
-  setMetaContent("name", "description", metaDesc);
-  setMetaContent("name", "keywords", metaKeywords);
-  setMetaContent("property", "og:title", metaTitle);
-  setMetaContent("property", "og:description", metaDesc);
-  setMetaContent("name", "twitter:title", metaTitle);
-  setMetaContent("name", "twitter:description", metaDesc);
-
-  if (window.BASE_URL) {
-    var pageUrl = window.BASE_URL + (isPrivacy ? "/privacy-policy.html" : "/");
-    var canonical = document.querySelector("link[rel='canonical']");
-    if (canonical) canonical.setAttribute("href", pageUrl);
-    setMetaContent("property", "og:url", pageUrl);
-    setMetaContent("name", "twitter:url", pageUrl);
-
-    var bannerPath = (window.IMAGES && window.IMAGES.banner1) ? window.IMAGES.banner1.replace(/^\/+/, "") : "images/hero/banner1.webp";
-    var shareImg = window.BASE_URL + "/" + bannerPath;
-    setMetaContent("property", "og:image", shareImg);
-    setMetaContent("name", "twitter:image", shareImg);
+  var titleEl = document.querySelector("head title");
+  if (titleEl) {
+    if (!titleEl.hasAttribute("data-tpl")) titleEl.setAttribute("data-tpl", titleEl.textContent);
+    document.title = resolveTemplate(titleEl.getAttribute("data-tpl") || "");
   }
+
+  document.querySelectorAll("head meta[content*='{{'], head meta[data-tpl]").forEach(function (el) {
+    if (!el.hasAttribute("data-tpl")) el.setAttribute("data-tpl", el.getAttribute("content") || "");
+    el.setAttribute("content", resolveTemplate(el.getAttribute("data-tpl") || ""));
+  });
+
+  document.querySelectorAll("head link[rel='canonical']").forEach(function (el) {
+    if (!el.hasAttribute("data-tpl")) el.setAttribute("data-tpl", el.getAttribute("href") || "");
+    el.setAttribute("href", resolveTemplate(el.getAttribute("data-tpl") || ""));
+  });
 };
 
 if (typeof document !== "undefined") {
